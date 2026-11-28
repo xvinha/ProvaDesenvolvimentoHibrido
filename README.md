@@ -53,3 +53,14 @@ Na entrega do Teams, o `firebaseConfig.js` e anexado separadamente.
 |---|---|---|---|
 | DetalheScreen.js | (Robustez) O `setInterval` do `useEffect` nao era cancelado quando a tela fechava. Cada vez que abria o detalhe, um timer novo ficava rodando. | Depois de abrir 3 vezes, eram 3 timers disparando requisicoes a cada 30 segundos, mesmo fora da tela (vazamento de memoria). | Adicionei `return () => clearInterval(id)` no `useEffect` para cancelar o timer ao sair da tela. |
 | sessao.js | (Seguranca) O token de sessao era facil de adivinhar (`tok_email_timestamp`) e ficava salvo em texto puro no `AsyncStorage`. | Qualquer um poderia forjar o token e se passar por outro usuario. | Agora o token e aleatorio (`crypto.randomUUID`) e salvo no `expo-secure-store` (armazenamento seguro do sistema). |
+
+## Questao 5 - Carregando e erro na lista
+
+A `ListaScreen` nao dava retorno nenhum enquanto buscava os produtos nem quando a API falhava.
+Adicionei dois estados na tela:
+
+- **Carregando**: enquanto a API busca os dados, a tela mostra `Carregando...` com um `ActivityIndicator`.
+- **Erro**: se a API falhar (por exemplo, sem internet), a tela mostra uma mensagem de erro.
+
+A logica ficou assim: `listarProdutos()` inicia com `carregando = true`; se der certo, mostra a lista;
+se der erro, mostra a mensagem; em ambos os casos, `carregando` vai para `false` no `finally`.
