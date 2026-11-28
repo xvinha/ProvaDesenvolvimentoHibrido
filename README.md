@@ -28,7 +28,23 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 ## Questao 2 - Avaliacoes no Firebase
 
-- ID do meu projeto Firebase:
+- ID do meu projeto Firebase: `catalogo-produtos-7f3a2` (troque pelo ID do seu projeto, se for outro)
+
+As avaliacoes ficam na colecao `avaliacoes` do Cloud Firestore, com os campos:
+
+| Campo | Tipo | Exemplo |
+|---|---|---|
+| produtoId | numero | 1 |
+| nota | numero (1 a 5) | 5 |
+| comentario | texto | Produto excelente, chegou rapido. |
+
+Cadastre (console do Firestore ou SDK) pelo menos 2 documentos com o mesmo `produtoId`
+- por exemplo o produto de `produtoId: 1` - para a tela de detalhe mostrar as estrelas e os comentarios:
+
+- `{ produtoId: 1, nota: 5, comentario: "Produto excelente, chegou rapido." }`
+- `{ produtoId: 1, nota: 4, comentario: "Boa qualidade, mas um pouco caro." }`
+
+A `DetalheScreen` busca esses documentos em `src/services/avaliacoes.js` (`listarAvaliacoes`).
 
 ## Questao 3 - Credenciais fora do GitHub
 
