@@ -28,7 +28,7 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 ## Questao 2 - Avaliacoes no Firebase
 
-- ID do meu projeto Firebase: `catalogo-produtos-7f3a2` (troque pelo ID do seu projeto, se for outro)
+- ID do meu projeto Firebase: `provadevhibrido`
 
 As avaliacoes ficam na colecao `avaliacoes` do Cloud Firestore, com os campos:
 
