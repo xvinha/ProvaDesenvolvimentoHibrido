@@ -6,8 +6,8 @@ A equipe saiu e o app nao roda mais.
 
 ## Aluno
 
-- Nome:
-- Matricula:
+- Nome: Pedro Felipe Rodrigues Vinha
+- Matricula: 1250102565
 
 ## Como rodar
 
