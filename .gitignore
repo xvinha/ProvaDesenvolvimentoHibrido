@@ -1,0 +1,10 @@
+# Dependencias
+node_modules/
+
+# Expo / build
+.expo/
+dist/
+web-build/
+
+# Credenciais locais do Firebase (NUNCA versionar) - Questao 3
+src/services/firebaseConfig.js

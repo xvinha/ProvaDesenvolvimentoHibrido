@@ -30,6 +30,15 @@ Depois abra no navegador (tecla `w`), no emulador Android (tecla `a`) ou no Expo
 
 - ID do meu projeto Firebase:
 
+## Questao 3 - Credenciais fora do GitHub
+
+O `firebaseConfig` foi movido para `src/services/firebaseConfig.js`, que passa a ser importado por
+`src/services/firebase.js`. O arquivo esta listado no `.gitignore` (`src/services/firebaseConfig.js`),
+portanto nao vai para o GitHub nem para o historico de commits.
+
+Para rodar o projeto em outra maquina, basta criar `src/services/firebaseConfig.js` com os dados do
+projeto Firebase. Esse arquivo e anexado separadamente na entrega do Teams, junto com o link do repositorio.
+
 ## Questao 4 - Problemas escondidos
 
 | Arquivo | Problema | Risco | Como corrigi |
